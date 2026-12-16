@@ -114,7 +114,7 @@ footer{margin-top:3rem;font-size:.8125rem;color:var(--muted)}
 <div class="wrap">
   <nav class="top" aria-label="Main">
     <a class="brand" href="#home">Marcos Rodriguez</a>
-    <span style="display:flex;gap:1.25rem;flex-wrap:wrap"><a href="#home">Work</a><a href="#about">About</a><a href="https://www.linkedin.com/in/marcos-rodriguez-315914b7/">LinkedIn</a><a href="#contact">Contact</a></span>
+    <span style="display:flex;gap:1.25rem;flex-wrap:wrap"><a href="#work">Work</a><a href="#about">About</a><a href="https://www.linkedin.com/in/marcos-rodriguez-315914b7/">LinkedIn</a><a href="#contact">Contact</a></span>
   </nav>
 
   <main id="v-home" data-view>
@@ -134,7 +134,7 @@ footer{margin-top:3rem;font-size:.8125rem;color:var(--muted)}
       </div>
     </section>
 
-    <section class="work" aria-label="Case studies">
+    <section class="work" id="work" aria-label="Case studies" style="scroll-margin-top:1rem">
       <a class="card wide" href="#map">
         <img src="img/map-bottom-sheet.jpg" alt="Mobile map views: a list of murals, an artwork detail page and a grid grouped by year.">
         <div class="body"><span class="status">Shipped · Oct 2026</span><h3>CANVS partner map: designed and built</h3><p>Research, a scored shortlist, and nine tickets I designed and coded. Live on every partner map.</p></div>
@@ -338,11 +338,13 @@ marker.setAnimation(
 (function(){
   var views=["home","map","artwork","onboarding","regulated","about","contact"];
   function show(){
-    var v=(location.hash||"#home").slice(1); if(views.indexOf(v)<0) v="home";
+    var v=(location.hash||"#home").slice(1), toWork=v==="work"; if(toWork) v="home"; if(views.indexOf(v)<0) v="home";
     document.querySelectorAll("[data-view]").forEach(function(el){el.hidden=el.id!=="v-"+v;});
-    if(document.readyState==="complete") window.scrollTo(0,0);
+    if(toWork){document.getElementById("work").scrollIntoView({behavior:"smooth"});}
+    else if(document.readyState==="complete") window.scrollTo(0,0);
   }
   window.addEventListener("hashchange",show); show();
+  document.querySelectorAll('a[href="#work"]').forEach(function(a){a.addEventListener("click",function(){if(location.hash==="#work"){setTimeout(show,0);}});});
   var b=document.getElementById("copy-email");
   b.addEventListener("click",function(){
     function sel(){var r=document.createRange();r.selectNodeContents(document.querySelector(".email"));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected, press Ctrl+C";}
