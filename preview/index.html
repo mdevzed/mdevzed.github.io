@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marcos Rodriguez · Product Designer</title>
+<meta name="description" content="Marcos Rodriguez: product designer with a biomedical engineering and medical-device background who researches, designs, tests and ships front-end code.">
+<meta property="og:title" content="Marcos Rodriguez · Product Designer">
+<meta property="og:description" content="Product design, usability research and front-end code, backed by medical-device systems engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a map you read. The hero is a street grid with case studies pinned on it; each case page runs design and code side by side. */
+:root{
+  --bg:#fbfaf8; --surface:#ffffff; --ink:#17161a; --muted:#5f5d66; --rule:#e4e1dc;
+  --pin:#e0365a; --pin-soft:#fde4ea; --street:#ece8e1; --code-bg:#17161a; --code-ink:#f1eee9;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121114; --surface:#1b1a1f; --ink:#efedf2; --muted:#a6a3ad; --rule:#2c2a31;
+  --pin:#ff5c7f; --pin-soft:#3b1a23; --street:#221f26; --code-bg:#0b0a0d; --code-ink:#efedf2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121114; --surface:#1b1a1f; --ink:#efedf2; --muted:#a6a3ad; --rule:#2c2a31;
+  --pin:#ff5c7f; --pin-soft:#3b1a23; --street:#221f26; --code-bg:#0b0a0d; --code-ink:#efedf2; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--ink);text-decoration-color:var(--pin);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pin);outline-offset:3px;border-radius:4px}
+.wrap{max-width:68rem;margin:0 auto;padding-block:1.5rem 4rem}
+.col{max-width:44rem}
+nav.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+nav.top a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--muted)}
+nav.top a:hover{color:var(--ink)}
+nav.top .brand{font:700 1.15rem/1 var(--display);color:var(--ink)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem);font-weight:700;margin-top:3rem;letter-spacing:-.01em}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:.9rem 0}
+.lede{font-size:1.2rem;color:var(--muted);max-width:40rem}
+.label{font:500 .75rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--pin)}
+/* hero map */
+.hero{position:relative;margin-top:2rem;border-radius:20px;overflow:hidden;background:var(--street);
+  background-image:
+    linear-gradient(var(--bg) 0 0),linear-gradient(var(--bg) 0 0),
+    repeating-linear-gradient(90deg,transparent 0 118px,var(--bg) 118px 128px),
+    repeating-linear-gradient(0deg,transparent 0 86px,var(--bg) 86px 96px);
+  background-size:14px 140%,140% 18px,auto,auto;background-position:62% 0,0 58%,0 0,0 0;background-repeat:no-repeat,no-repeat,repeat,repeat}
+.hero-in{position:relative;padding:3.5rem clamp(1.25rem,4vw,3.5rem);display:grid;gap:1.25rem}
+.hero-card{background:var(--surface);border-radius:14px;padding:clamp(1.25rem,3vw,2rem);max-width:40rem;box-shadow:0 10px 30px rgba(20,16,24,.08)}
+.pin{width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pin);display:inline-block;box-shadow:0 0 0 4px var(--pin-soft)}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pins .pin{position:absolute;animation:drop .6s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes drop{from{transform:translateY(-14px) rotate(-45deg);opacity:.2}to{transform:rotate(-45deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.pins .pin{animation:none}}
+.stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.25rem}
+.chip{font:500 .75rem/1 var(--mono);padding:.45rem .6rem;border-radius:999px;background:var(--bg);border:1px solid var(--rule)}
+/* work grid */
+.work{margin-top:3rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--pin)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;background:var(--street)}
+.card .body{padding:1.1rem 1.25rem 1.35rem;display:grid;gap:.45rem}
+.card p{margin:0;color:var(--muted);font-size:.975rem}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr}
+.card.wide img{height:100%;aspect-ratio:auto;min-height:16rem}
+.card.wide .body{align-content:center;padding:1.75rem}
+.status{font:500 .6875rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:.35rem .5rem;border-radius:4px;justify-self:start;background:var(--pin-soft);color:var(--pin)}
+.status.muted{background:var(--street);color:var(--muted)}
+.side{margin-top:3rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.side div{border-top:2px solid var(--ink);padding-top:.8rem}
+.side p{color:var(--muted);font-size:.975rem;margin:.4rem 0 0}
+/* case pages */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem;margin:2rem 0;padding:1.25rem;background:var(--surface);border:1px solid var(--rule);border-radius:14px}
+.facts dt{font:500 .6875rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.facts dd{margin:.3rem 0 0;font-weight:500;font-size:.95rem}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin:2rem 0}
+.nums div{padding:1.1rem;border-radius:14px;background:var(--surface);border:1px solid var(--rule)}
+.nums b{display:block;font:800 2.4rem/1 var(--display);color:var(--pin);font-variant-numeric:tabular-nums}
+.nums span{display:block;margin-top:.4rem;color:var(--muted);font-size:.9rem}
+figure{margin:2rem 0}
+figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--rule)}
+figcaption{margin-top:.55rem;font-size:.875rem;color:var(--muted)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:start;margin:2rem 0}
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:1.1rem 1.2rem;overflow-x:auto;font:400 .8125rem/1.6 var(--mono)}
+pre .c{color:#9a96a3} pre .k{color:#ff8fa8}
+.tickets{list-style:none;padding:0;margin:1.5rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem}
+.tickets li{padding:.8rem 1rem;border:1px solid var(--rule);border-radius:12px;background:var(--surface);font-size:.95rem}
+.tickets li b{display:block;font:500 .75rem/1.4 var(--mono);color:var(--pin)}
+.note{padding:.9rem 1.1rem;border-radius:12px;background:var(--street);font-size:.95rem;color:var(--muted)}
+.nav2{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.nav2 a{font-weight:600;text-decoration:none}
+.nav2 a:hover{color:var(--pin)}
+.contact{margin-top:3rem;padding:2rem;border-radius:20px;background:var(--surface);border:1px solid var(--rule)}
+.email{font:500 1.15rem/1.4 var(--mono);user-select:all;word-break:break-all}
+button.copy{font:600 .9rem/1 var(--body);padding:.7rem 1rem;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.trace{list-style:none;counter-reset:t;padding:0;margin:1.5rem 0;display:grid;gap:.6rem}
+.trace li{counter-increment:t;display:grid;grid-template-columns:2.2rem 1fr;gap:.2rem .8rem;padding:.9rem 1rem;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}
+.trace li::before{content:counter(t);grid-row:span 2;font:800 1.4rem/1 var(--display);color:var(--pin)}
+.trace li span{color:var(--muted);font-size:.95rem}
+.card .flow{aspect-ratio:16/10;background:var(--street);display:grid;align-content:center;gap:.45rem;padding:1.25rem 1.5rem}
+.card .flow span{font:500 .8rem/1 var(--mono);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:.6rem .75rem;justify-self:start}
+.card .flow span:nth-child(2){margin-left:1.5rem}.card .flow span:nth-child(3){margin-left:3rem}.card .flow span:nth-child(4){margin-left:4.5rem;border-color:var(--pin);color:var(--pin)}
+.live{font-weight:600}
+ul.plain{padding-left:1.1rem}ul.plain li{margin:.35rem 0}
+.demo{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:2rem;align-items:start;margin:2rem 0}
+.phone{position:relative;width:100%;max-width:360px;aspect-ratio:9/17;border-radius:32px;border:10px solid var(--ink);overflow:hidden;background:#e9edf1;touch-action:none}
+.pmap{position:absolute;inset:0;background:
+ linear-gradient(90deg,transparent 0 46%,#fff 46% 49%,transparent 49%),
+ linear-gradient(0deg,transparent 0 38%,#fff 38% 40%,transparent 40%),
+ repeating-linear-gradient(90deg,transparent 0 54px,#f7f8fa 54px 58px),
+ repeating-linear-gradient(0deg,transparent 0 44px,#f7f8fa 44px 48px),
+ linear-gradient(160deg,#e9edf1 0 70%,#b9dcef 70%)}
+.mk{position:absolute;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#2a9d8f;border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.mk.arch{background:#9aa3ad}
+.mk.drop{animation:mdrop .5s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes mdrop{from{transform:translateY(-30px) rotate(-45deg);opacity:0}to{transform:rotate(-45deg);opacity:1}}
+.sheet{position:absolute;left:0;right:0;top:0;height:100%;transform:translateY(var(--y));background:#fff;color:#17161a;border-radius:18px 18px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.15);display:flex;flex-direction:column;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.sheet.drag,.phone.rm .sheet{transition:none}
+.grip{height:44px;display:grid;place-items:center;cursor:grab;flex:none}
+.grip span{width:40px;height:5px;border-radius:3px;background:#c9ccd1}
+.grip:focus-visible{outline:2px solid var(--pin);outline-offset:-4px}
+.slist{overflow-y:auto;padding:0 12px 120px;flex:1;overscroll-behavior:contain}
+.yr{position:sticky;top:0;z-index:1;background:#fff;border-bottom:1px solid #e4e1dc;font:600 .85rem/1 var(--body);padding:.7rem .2rem;margin:0 -.2rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0 14px}
+.mc{border-radius:4px;overflow:hidden;background:#f2f2f2}
+.mc i{display:block;aspect-ratio:1;background:var(--c)}
+.mc b{display:block;font:600 .72rem/1.3 var(--body);padding:.4rem .45rem .1rem}
+.mc small{display:block;font-size:.66rem;color:#6b6873;padding:0 .45rem .45rem}
+.sk i,.sk b,.sk small{background:linear-gradient(90deg,#eee 0 40%,#f7f7f7 50%,#eee 60%) 0 0/300% 100%;animation:shim 1.1s linear infinite;color:transparent}
+.sk b{margin:.4rem .45rem .2rem;height:.7rem;padding:0}.sk small{margin:0 .45rem .45rem;height:.55rem;padding:0;width:60%}
+.phone.rm .sk *{animation:none}
+@keyframes shim{to{background-position:-300% 0}}
+.badge{position:absolute;right:8px;bottom:8px;font:600 .62rem/1 var(--body);background:#fff;color:#17161a;padding:.35rem .5rem;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.2);z-index:2}
+.dctl{display:grid;gap:1rem;align-content:start}
+.seg{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;width:max-content}
+.seg button{font:600 .9rem/1 var(--body);min-height:44px;padding:0 1.1rem;border:0;background:var(--surface);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tog{display:flex;gap:.6rem;align-items:center;min-height:44px;font-weight:500}
+.tog input{width:20px;height:20px;accent-color:var(--pin)}
+button.ghost{justify-self:start;font:600 .9rem/1 var(--body);min-height:44px;padding:0 1.1rem;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.dnote{color:var(--muted);font-size:.9rem;margin:0}
+@media (max-width:760px){.demo{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.mk.drop{animation:none}.sheet{transition:none}}
+footer{margin-top:3rem;font-size:.8125rem;color:var(--muted)}
+@media (max-width:760px){.work,.side{grid-template-columns:1fr}.card.wide{grid-template-columns:1fr}.card.wide img{min-height:0;aspect-ratio:16/10}.duo{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="top" aria-label="Main">
+    <a class="brand" href="#home">Marcos Rodriguez</a>
+    <span style="display:flex;gap:1.25rem;flex-wrap:wrap"><a href="#work">Work</a><a href="#about">About</a><a href="https://www.linkedin.com/in/marcos-rodriguez-315914b7/">LinkedIn</a><a href="#contact">Contact</a></span>
+  </nav>
+
+  <main id="v-home" data-view>
+    <section class="hero" aria-label="Introduction">
+      <div class="pins" aria-hidden="true">
+        <span class="pin" style="left:72%;top:22%;animation-delay:.1s"></span>
+        <span class="pin" style="left:86%;top:58%;animation-delay:.25s"></span>
+        <span class="pin" style="left:64%;top:76%;animation-delay:.4s"></span>
+      </div>
+      <div class="hero-in">
+        <div class="hero-card">
+          <span class="label">Product designer · usability · front-end</span>
+          <h1 style="margin-top:.8rem">I design it, test it, and ship the code.</h1>
+          <p class="lede">At CANVS I redesigned the map that arts organizations embed on their websites, then built nine of the changes in React myself. It went live on every partner map about two weeks after I started building.</p>
+          <div class="stack" aria-label="Tools"><span class="chip">Figma</span><span class="chip">React</span><span class="chip">SCSS</span><span class="chip">Google Maps JS API</span><span class="chip">User research</span><span class="chip">Usability testing</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-label="Case studies" style="scroll-margin-top:1rem">
+      <a class="card wide" href="#map">
+        <img src="../img/map-bottom-sheet.jpg" alt="Mobile map views: a list of murals, an artwork detail page and a grid grouped by year.">
+        <div class="body"><span class="status">Shipped · Oct 2026</span><h3>CANVS partner map: designed and built</h3><p>Research, a scored shortlist, and nine tickets I designed and coded. Live on every partner map.</p></div>
+      </a>
+      <a class="card" href="#artwork">
+        <img src="../img/artwork-page.jpg" alt="Desktop artwork page with a mural photo, details and a map.">
+        <div class="body"><span class="status muted">In review</span><h3>Add Artwork and Artwork Page overhaul</h3><p>An audit that found 26 undocumented states, then hi-fi desktop and mobile designs and a clickable prototype.</p></div>
+      </a>
+      <a class="card" href="#onboarding">
+        <img src="../img/lol-before.jpg" alt="League of Legends tutorial with interface elements outlined for removal.">
+        <div class="body"><span class="status muted">M.A. thesis</span><h3>New-player onboarding for League of Legends</h3><p>A redesigned tutorial tested against the original in an 11-person study: 28% faster completion.</p></div>
+      </a>
+      <a class="card" href="#regulated">
+        <div class="flow" aria-hidden="true"><span>User need</span><span>Requirement</span><span>Use-related risk</span><span>Verified</span></div>
+        <div class="body"><span class="status muted">Medical devices · 2020–2023</span><h3>From user need to verified requirement</h3><p>Three years as a systems engineer on FDA-regulated devices: requirements, verification protocols and use-related risk analyses.</p></div>
+      </a>
+    </section>
+
+  </main>
+
+  <article id="v-map" data-view hidden>
+    <div class="col">
+      <p class="label" style="margin-top:3rem">CANVS · Partner map</p>
+      <h1 style="font-size:clamp(2.2rem,6vw,3.6rem)">Redesigning the map partners embed, and building it</h1>
+      <p class="lede">CANVS maps public art. Arts organizations such as Jersey City Mural Arts embed a CANVS map on their own websites. That map had barely changed since 2019. I led the redesign, then wrote the front-end code for nine of the changes myself.</p>
+      <p><a class="live" href="https://www.jcmap.org/our-murals">See it live on Jersey City Mural Arts ↗</a></p>
+    </div>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Lead designer + front-end developer</dd></div>
+      <div><dt>Timeline</dt><dd>Nov 2025 – Oct 2026</dd></div>
+      <div><dt>Team</dt><dd>Product lead, CEO, engineers</dd></div>
+      <div><dt>Stack</dt><dd>Figma, React, SCSS, Google Maps JavaScript API</dd></div>
+    </dl>
+    <div class="nums">
+      <div><b>9</b><span>changes I designed and coded, across about 12 pull requests</span></div>
+      <div><b>~2 wks</b><span>from first commit to every partner map</span></div>
+      <div><b>12→129</b><span>artists loading in one partner's directory after my fix</span></div>
+    </div>
+
+    <div class="col">
+      <h2>The problem</h2>
+      <p>Partners put this map on their own sites, next to their own branding, so it has to look like it belongs there. It didn't. It looked dated, it was hard to use on a phone, where most visitors find murals, and some partners' artist directories only loaded part of their roster.</p>
+    </div>
+    <figure><img src="../img/map-before.jpg" alt="The earlier map integration: a list of murals beside a grey map and an artwork detail panel."><figcaption>Where we started: the map integration partners had used since 2019.</figcaption></figure>
+
+    <div class="col">
+      <h2>Constraints</h2>
+      <ul class="plain">
+        <li><b>It lives inside someone else's page.</b> Every change had to work inside partner sites with their own CSS, widths and colors.</li>
+        <li><b>Existing React code and the Google Maps API.</b> No rewrite. Improve what's there.</li>
+        <li><b>A small team.</b> Engineering time was the bottleneck, so I designed changes I could build myself.</li>
+      </ul>
+
+      <h2>Research and priorities</h2>
+      <p>I started with partner feedback and community feedback, reviewed how established map products handle lists, filters and detail views, and presented the findings to the CEO. There were far more ideas than time, so the product lead and I scored a shortlist on effort and impact. Nine changes made the cut, and that list became the build plan.</p>
+
+      <h2>One board per change</h2>
+      <p>Every change got its own Figma board: the current state, two or three options, and a recommendation with the reason. Review stayed fast, because each decision was small and visible, and engineering got an exact spec.</p>
+    </div>
+    <figure><img src="../img/map-sticky-year.jpg" alt="Two options for a sticky year header above mural cards; option B is recommended."><figcaption>Sticky year header, option A vs option B. Option B (white background and a border) kept the year readable over photos and shipped.</figcaption></figure>
+    <ul class="tickets" aria-label="Shipped changes">
+      <li><b>Mobile</b>Draggable bottom sheet with three resting points</li>
+      <li><b>Lists</b>Sticky year headers while scrolling</li>
+      <li><b>Loading</b>Skeleton loaders on home and detail views</li>
+      <li><b>Motion</b>Marker animation spec with reduced-motion support</li>
+      <li><b>Frame</b>Margins and 4px corners so the map sits cleanly in partner pages</li>
+      <li><b>Brand</b>"Powered by CANVS" badge</li>
+      <li><b>Controls</b>Larger phone controls with 44px touch targets</li>
+      <li><b>Archive</b>Distinct markers for archived artworks</li>
+      <li><b>Directory</b>Artist directory that loads every artist</li>
+    </ul>
+
+    <div class="col">
+      <h2>Try the mobile pattern</h2>
+      <p>This is a working recreation of the three biggest mobile changes, written for this page: drag the sheet between its three resting points, scroll to see the year header stick, and switch on reduced motion to see the markers stop animating. Murals and positions are sample content.</p>
+    </div>
+    <div class="demo">
+      <div class="phone" id="phone">
+        <div class="pmap" id="pmap" aria-hidden="true"></div>
+        <div class="sheet" id="sheet" style="--y:55%">
+          <div class="grip" id="grip" role="slider" tabindex="0" aria-label="Bottom sheet position" aria-valuetext="Half"><span></span></div>
+          <div class="slist" id="slist"></div>
+        </div>
+        <span class="badge">Powered by CANVS</span>
+      </div>
+      <div class="dctl">
+        <p class="label">Controls</p>
+        <div class="seg" role="group" aria-label="Sheet position"><button type="button" data-snap="88%">Peek</button><button type="button" data-snap="55%" aria-pressed="true">Half</button><button type="button" data-snap="8%">Full</button></div>
+        <label class="tog"><input type="checkbox" id="rm"> Reduce motion</label>
+        <button type="button" class="ghost" id="reload">Reload content</button>
+        <p class="dnote">Resting points snap to the nearest of three heights when you let go, the same rule the shipped sheet uses. With reduced motion on, markers appear without the drop and the sheet moves without easing.</p>
+      </div>
+    </div>
+
+    <div class="duo">
+      <figure style="margin:0"><img src="../img/map-bottom-sheet.jpg" alt="Current and proposed mobile bottom sheet views."><figcaption>The Figma board for the bottom sheet: current vs proposed.</figcaption></figure>
+      <div>
+        <h3>Design and code in one pass</h3>
+        <p style="color:var(--muted)">Because I wrote the code, motion and accessibility decisions didn't get lost in handoff. A simplified version of the marker rule I shipped:</p>
+<pre><code><span class="c">// Respect the user's motion setting</span>
+<span class="k">const</span> reduce = window
+  .matchMedia(<span class="k">"(prefers-reduced-motion: reduce)"</span>)
+  .matches;
+
+marker.setAnimation(
+  reduce ? <span class="k">null</span> : google.maps.Animation.DROP
+);</code></pre>
+      </div>
+    </div>
+
+    <div class="col">
+      <h2>Accessibility as a requirement</h2>
+      <ul class="plain">
+        <li>Touch targets of at least 44px on mobile controls.</li>
+        <li>Marker animation turns off when "reduce motion" is set on the device.</li>
+        <li>Skeleton loaders, so the layout doesn't jump while content loads.</li>
+        <li>Sticky year headers, so long lists keep their context while scrolling.</li>
+      </ul>
+      <h2>Outcome</h2>
+      <p>The redesign shipped to every partner map on October 2, 2026, about two weeks after I started building. Partners got a map that sits cleanly in their sites, works on phones, and shows their full artist roster: one directory went from 12 artists loading to all 129.</p>
+      <h2>What I'd do next</h2>
+      <p>Measure it. Shipping is not the same as working. Next I'd run a short remote test of the phone flow and compare map engagement per partner before and after the release, so the next round of priorities comes from usage data as well as feedback.</p>
+    </div>
+    <div class="nav2"><a href="#work">← All work</a><a href="#artwork">Next: Add Artwork overhaul →</a></div>
+  </article>
+
+  <article id="v-artwork" data-view hidden>
+    <div class="col">
+      <p class="label" style="margin-top:3rem">CANVS · Contribution flow</p>
+      <h1 style="font-size:clamp(2.2rem,6vw,3.6rem)">Add Artwork and Artwork Page overhaul</h1>
+      <p class="lede">Every mural on CANVS starts as a submission through the Add Artwork form and ends as a public artwork page. Both needed a redesign. Before drawing anything, I mapped what the form really does.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Product designer</dd></div>
+      <div><dt>Timeline</dt><dd>Oct 13–26, 2026</dd></div>
+      <div><dt>Deliverables</dt><dd>Audit, components, hi-fi desktop + mobile, HTML prototype</dd></div>
+      <div><dt>Status</dt><dd>In review, not yet built</dd></div>
+    </dl>
+    <div class="nums">
+      <div><b>26</b><span>states missing from the existing documentation</span></div>
+      <div><b>24</b><span>reference patterns studied (7 add-content, 17 map/address)</span></div>
+      <div><b>5</b><span>review rounds, about 60 comments resolved</span></div>
+    </div>
+    <div class="col">
+      <h2>The audit</h2>
+      <p>The team's only reference was a capture of the form's default state. I walked every path through the live product and documented 13 sections and 26 states nobody had drawn: errors, empty fields, archived artworks, viewers without edit rights. Reading the upload code, I also found a bug in how photo GPS data was used, which could pin an artwork in the wrong place.</p>
+      <h2>Two scopes</h2>
+      <p>With the product lead I set an MVP field order and a fuller version, so the team could choose scope without redesigning. Master components keep every state consistent.</p>
+    </div>
+    <figure><img src="../img/artwork-page.jpg" alt="High-fidelity artwork page: mural photo, title, location, description, artist card, and a map."><figcaption>Artwork page, high fidelity, filled state (sample content). Archived, empty and edit states were designed for desktop and mobile.</figcaption></figure>
+    <div class="col">
+      <h2>Prototype</h2>
+      <p>I built a clickable HTML prototype so reviewers could try the flow instead of reading static frames. Five review rounds and about 60 comments later, the designs are with the team for build planning.</p>
+    </div>
+    <div class="nav2"><a href="#map">← Partner map</a><a href="#onboarding">Next: onboarding study →</a></div>
+  </article>
+
+  <article id="v-onboarding" data-view hidden>
+    <div class="col">
+      <p class="label" style="margin-top:3rem">M.A. thesis · NYIT · Fall 2024</p>
+      <h1 style="font-size:clamp(2.2rem,6vw,3.6rem)">New-player onboarding for League of Legends</h1>
+      <p class="lede">League of Legends has a steep learning curve, and new players leave. In a survey, 72.4% of players rated the new-player experience neutral to negative. I redesigned the tutorial to show only what beginners need and tested it against the original.</p>
+    </div>
+    <figure><img src="../img/lol-before.jpg" alt="Tutorial with the portrait, summoner spells, timer and minimap outlined as removed."><figcaption>The redesign hid interface elements a first-time player doesn't need yet.</figcaption></figure>
+    <div class="nums">
+      <div><b>28%</b><span>faster tutorial completion</span></div>
+      <div><b>27→83</b><span>element location score, out of 100</span></div>
+      <div><b>+29%</b><span>rated interface clarity</span></div>
+    </div>
+    <div class="col">
+      <h2>Method</h2>
+      <p>Eleven participants: five played the original tutorial and six played my prototype first. I measured completion time, whether players could find named interface elements, and ratings of ease and clarity.</p>
+      <h2>What I learned</h2>
+      <p>Simplifying worked for people who already play games. It didn't help complete beginners, and comprehension of one ability dropped. The next version needs more guidance for true novices and a larger sample.</p>
+    </div>
+    <div class="nav2"><a href="#artwork">← Add Artwork overhaul</a><a href="#regulated">Next: medical-device work →</a></div>
+  </article>
+
+  <article id="v-regulated" data-view hidden>
+    <div class="col">
+      <p class="label" style="margin-top:3rem">Sterling Medical Devices · Systems engineering</p>
+      <h1 style="font-size:clamp(2.2rem,6vw,3.6rem)">From user need to verified requirement</h1>
+      <p class="lede">Before design, I spent three years as a systems engineer at a contract developer of medical devices. My job was to make sure each device did what its users needed, and that we could prove it.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Systems Engineer</dd></div>
+      <div><dt>Dates</dt><dd>Jan 2020 – May 2023</dd></div>
+      <div><dt>Context</dt><dd>FDA-regulated product development</dd></div>
+      <div><dt>Hands-on</dt><dd>Hardware testing and debugging, including a portable oxygen concentrator</dd></div>
+    </dl>
+    <p class="note">Client devices and documents are confidential, so this page describes what I produced and how the pieces connect, without client details.</p>
+    <div class="col">
+      <h2>What I produced</h2>
+      <p>Software and hardware requirements written from client and user needs; verification protocols with a test case for each requirement, executed with documented results; use-related risk analyses (URRAs) co-authored with engineering; and UI designs for medical web and mobile applications.</p>
+      <h2>How the pieces connect</h2>
+      <p>Every user need had to end in a requirement, every requirement in a test that proves it, and every way a user could get a task wrong in a mitigation. That is the same chain IEC 62366-1 asks a usability engineering file to show.</p>
+    </div>
+    <ol class="trace">
+      <li><b>User need</b><span>Captured from the client and intended users.</span></li>
+      <li><b>Requirement</b><span>Written as a testable software or hardware specification.</span></li>
+      <li><b>Use-related risk</b><span>Potential use errors identified in the URRA, with mitigations fed back into requirements and UI.</span></li>
+      <li><b>Verification</b><span>A protocol test case for each requirement, with pass/fail recorded against it.</span></li>
+    </ol>
+    <div class="col">
+      <h2>Why it shapes how I design</h2>
+      <p>Writing URRAs and protocols taught me to think in tasks, use errors and objective evidence. My UX master's added the other half: running studies with real people and designing the interface that prevents the error in the first place.</p>
+    </div>
+    <div class="nav2"><a href="#onboarding">← Onboarding study</a><a href="#about">About me →</a></div>
+  </article>
+
+  <section id="v-about" data-view hidden>
+    <div class="col">
+      <p class="label" style="margin-top:3rem">About</p>
+      <h1 style="font-size:clamp(2.2rem,6vw,3.6rem)">Engineer by training, designer by choice.</h1>
+      <p class="lede">I have a B.S. in Biomedical Engineering from Rutgers and an M.A. in UX/UI Design from NYIT. Before design I spent three years as a systems engineer on regulated medical devices, writing requirements, test protocols and risk analyses.</p>
+      <p>That background shows up in how I design: I map every state, write down what "done" means, and test it. Since late 2025 I've been the product designer at CANVS, running research, designing the product and shipping front-end code. In 2026 I also worked as a contractor on hardware quality testing, including on-site testing of more than 15,000 USB drives in San Francisco and Mexico, where I led the team trip and reported results to management.</p>
+      <h2>Toolkit</h2>
+      <p><b>Design:</b> Figma, design systems, prototyping, mobile and responsive design, accessibility<br>
+      <b>Research:</b> interviews, usability and A/B testing, task analysis, card sorting, competitive analysis<br>
+      <b>Engineering:</b> requirements, verification protocols, use-related risk analysis, hardware testing<br>
+      <b>Code:</b> HTML, CSS/SCSS, JavaScript, React, Google Maps JavaScript API, Git</p>
+      <p>Bilingual: English and Spanish. This site is hand-written HTML and CSS.</p>
+    </div>
+    <div class="nav2"><a href="#work">← All work</a><a href="#contact">Contact →</a></div>
+  </section>
+
+  <section id="v-contact" data-view hidden>
+    <div class="contact">
+      <span class="label">Contact</span>
+      <h2 style="margin-top:.6rem">Let's build something people can actually use.</h2>
+      <p style="color:var(--muted)">Open to product design, UX/UI, design engineering and human factors roles. Based in Rutherford, NJ, open to NYC, remote and relocation.</p>
+      <p class="email">marcosrod.uxd@gmail.com</p>
+      <p><a href="https://www.linkedin.com/in/marcos-rodriguez-315914b7/">LinkedIn</a></p>
+      <button class="copy" id="copy-email" type="button">Copy email</button>
+    </div>
+  </section>
+
+  <footer>© 2026 Marcos Rodriguez</footer>
+</div>
+
+<script>
+(function(){
+  var views=["home","map","artwork","onboarding","regulated","about","contact"];
+  function show(){
+    var v=(location.hash||"#home").slice(1), toWork=v==="work"; if(toWork) v="home"; if(views.indexOf(v)<0) v="home";
+    document.querySelectorAll("[data-view]").forEach(function(el){el.hidden=el.id!=="v-"+v;});
+    if(toWork){document.getElementById("work").scrollIntoView({behavior:"smooth"});}
+    else if(document.readyState==="complete") window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show); show();
+  document.querySelectorAll('a[href="#work"]').forEach(function(a){a.addEventListener("click",function(){if(location.hash==="#work"){setTimeout(show,0);}});});
+  var b=document.getElementById("copy-email");
+  b.addEventListener("click",function(){
+    function sel(){var r=document.createRange();r.selectNodeContents(document.querySelector(".email"));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected, press Ctrl+C";}
+    try{navigator.clipboard.writeText("marcosrod.uxd@gmail.com").then(function(){b.textContent="Copied";},sel);}catch(e){sel();}
+  });
+})();
+(function(){
+  var phone=document.getElementById("phone"); if(!phone) return;
+  var sheet=document.getElementById("sheet"), grip=document.getElementById("grip"), list=document.getElementById("slist"), map=document.getElementById("pmap"), rm=document.getElementById("rm");
+  var snaps=[["Full",8],["Half",55],["Peek",88]];
+  var murals=[["2026",[["Harbor Light","#e76f51"],["Sixth Street Birds","#2a9d8f"],["Night Garden","#6d597a"],["Tidewater","#457b9d"]]],["2025",[["Paper Cranes","#f4a261"],["Corner Store Saints","#e63946"],["Old Pier","#8d99ae"],["Summer Kids","#ffb703"]]],["2024",[["Blue Hour","#3a86ff"],["Grandmother's Hands","#bc6c25"],["Monarchs","#fb8500"],["Ferry Line","#219ebc"]]],["2019",[["First Wall","#606c38"],["Map of Home","#9b2226"]]]];
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; rm.checked=reduce; phone.classList.toggle("rm",reduce);
+  function pins(){
+    map.innerHTML=""; var pts=[[22,18],[48,14],[64,26],[30,32],[72,40],[40,44],[58,52],[18,50],[80,20],[52,34],[34,22],[66,12]];
+    pts.forEach(function(p,i){var m=document.createElement("span");m.className="mk"+(i>9?" arch":"")+(rm.checked?"":" drop");m.style.left=p[0]+"%";m.style.top=p[1]+"%";m.style.animationDelay=(i*60)+"ms";map.appendChild(m);});
+  }
+  function fill(skel){
+    list.innerHTML=murals.map(function(g){return '<div class="yr">'+g[0]+'</div><div class="grid">'+g[1].map(function(m){return skel?'<div class="mc sk"><i></i><b></b><small></small></div>':'<div class="mc"><i style="--c:'+m[1]+'"></i><b>'+m[0]+'</b><small>Sample artist</small></div>';}).join("")+'</div>';}).join("");
+  }
+  function load(){fill(true);pins();setTimeout(function(){fill(false);},900);}
+  function setY(pct){
+    sheet.style.setProperty("--y",pct+"%");
+    var near=snaps.reduce(function(a,b){return Math.abs(b[1]-pct)<Math.abs(a[1]-pct)?b:a;});
+    grip.setAttribute("aria-valuetext",near[0]);
+    document.querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",String(parseFloat(b.dataset.snap)===near[1]));});
+  }
+  function snapTo(pct){var near=snaps.reduce(function(a,b){return Math.abs(b[1]-pct)<Math.abs(a[1]-pct)?b:a;});setY(near[1]);}
+  var startY=0,startPct=55,dragging=false;
+  grip.addEventListener("pointerdown",function(e){dragging=true;startY=e.clientY;startPct=parseFloat(sheet.style.getPropertyValue("--y"));sheet.classList.add("drag");grip.setPointerCapture(e.pointerId);});
+  grip.addEventListener("pointermove",function(e){if(!dragging)return;var h=phone.clientHeight;var p=Math.min(92,Math.max(6,startPct+(e.clientY-startY)/h*100));sheet.style.setProperty("--y",p+"%");});
+  function end(){if(!dragging)return;dragging=false;sheet.classList.remove("drag");snapTo(parseFloat(sheet.style.getPropertyValue("--y")));}
+  grip.addEventListener("pointerup",end);grip.addEventListener("pointercancel",end);
+  grip.addEventListener("keydown",function(e){var cur=parseFloat(sheet.style.getPropertyValue("--y"));var i=snaps.findIndex(function(s){return s[1]===cur;});if(i<0)i=1;if(e.key==="ArrowUp"){e.preventDefault();setY(snaps[Math.max(0,i-1)][1]);}if(e.key==="ArrowDown"){e.preventDefault();setY(snaps[Math.min(2,i+1)][1]);}});
+  document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){setY(parseFloat(b.dataset.snap));});});
+  rm.addEventListener("change",function(){phone.classList.toggle("rm",rm.checked);pins();});
+  document.getElementById("reload").addEventListener("click",load);
+  load();
+})();
+</script>
+</body>
+</html>
